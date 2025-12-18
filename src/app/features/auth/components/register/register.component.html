@@ -1,0 +1,141 @@
+<div class="register-container">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="text-center mb-4">Create an Account</h2>
+          <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="firstName" class="form-label">First Name</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="firstName" 
+                  formControlName="firstName"
+                  [ngClass]="{'is-invalid': firstName?.touched && firstName?.invalid}"
+                  placeholder="Enter your first name">
+                <div *ngIf="firstName?.touched && firstName?.invalid" class="invalid-feedback">
+                  <div *ngIf="firstName?.errors?.['required']">First name is required</div>
+                  <div *ngIf="firstName?.errors?.['minlength']">Minimum 2 characters required</div>
+                </div>
+              </div>
+              
+              <div class="col-md-6 mb-3">
+                <label for="lastName" class="form-label">Last Name</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="lastName" 
+                  formControlName="lastName"
+                  [ngClass]="{'is-invalid': lastName?.touched && lastName?.invalid}"
+                  placeholder="Enter your last name">
+                <div *ngIf="lastName?.touched && lastName?.invalid" class="invalid-feedback">
+                  <div *ngIf="lastName?.errors?.['required']">Last name is required</div>
+                  <div *ngIf="lastName?.errors?.['minlength']">Minimum 2 characters required</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email address</label>
+              <input 
+                type="email" 
+                class="form-control" 
+                id="email" 
+                formControlName="email"
+                [ngClass]="{'is-invalid': email?.touched && email?.invalid}"
+                placeholder="Enter your email">
+              <div *ngIf="email?.touched && email?.invalid" class="invalid-feedback">
+                <div *ngIf="email?.errors?.['required']">Email is required</div>
+                <div *ngIf="email?.errors?.['email']">Please enter a valid email</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <div class="input-group">
+                <input 
+                  [type]="passwordHidden ? 'password' : 'text'" 
+                  class="form-control" 
+                  id="password" 
+                  formControlName="password"
+                  [ngClass]="{'is-invalid': password?.touched && password?.invalid}"
+                  placeholder="Create a password">
+                <button 
+                  class="btn btn-outline-secondary" 
+                  type="button" 
+                  (click)="togglePasswordVisibility('password')"
+                  [attr.aria-label]="passwordHidden ? 'Show password' : 'Hide password'">
+                  <i [class]="passwordHidden ? 'bi bi-eye' : 'bi bi-eye-slash'"></i>
+                </button>
+                <div *ngIf="password?.touched && password?.invalid" class="invalid-feedback d-block">
+                  <div *ngIf="password?.errors?.['required']">Password is required</div>
+                  <div *ngIf="password?.errors?.['minlength']">Minimum 8 characters required</div>
+                  <div *ngIf="password?.errors?.['pattern']">
+                    Password must contain at least one uppercase letter, one lowercase letter, one number and one special character
+                  </div>
+                </div>
+              </div>
+              <small class="form-text text-muted">
+                Use 8 or more characters with a mix of letters, numbers & symbols
+              </small>
+            </div>
+
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirm Password</label>
+              <div class="input-group">
+                <input 
+                  [type]="confirmPasswordHidden ? 'password' : 'text'" 
+                  class="form-control" 
+                  id="confirmPassword" 
+                  formControlName="confirmPassword"
+                  [ngClass]="{'is-invalid': (confirmPassword?.touched && confirmPassword?.invalid) || (confirmPassword?.touched && registerForm?.errors?.['mustMatch'])}"
+                  placeholder="Confirm your password">
+                <button 
+                  class="btn btn-outline-secondary" 
+                  type="button" 
+                  (click)="togglePasswordVisibility('confirmPassword')"
+                  [attr.aria-label]="confirmPasswordHidden ? 'Show password' : 'Hide password'">
+                  <i [class]="confirmPasswordHidden ? 'bi bi-eye' : 'bi bi-eye-slash'"></i>
+                </button>
+                <div *ngIf="confirmPassword?.touched && (confirmPassword?.invalid || registerForm?.errors?.['mustMatch'])" class="invalid-feedback d-block">
+                  <div *ngIf="confirmPassword?.errors?.['required']">Please confirm your password</div>
+                  <div *ngIf="registerForm?.errors?.['mustMatch']">Passwords must match</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-4 form-check">
+              <input 
+                type="checkbox" 
+                class="form-check-input" 
+                id="acceptTerms"
+                formControlName="acceptTerms"
+                [ngClass]="{'is-invalid': acceptTerms?.touched && acceptTerms?.invalid}">
+              <label class="form-check-label" for="acceptTerms">
+                I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> and <a href="#" class="text-decoration-none">Privacy Policy</a>
+              </label>
+              <div *ngIf="acceptTerms?.touched && acceptTerms?.invalid" class="invalid-feedback d-block">
+                You must accept the terms and conditions
+              </div>
+            </div>
+
+            <div class="d-grid mb-3">
+              <button 
+                type="submit" 
+                class="btn btn-primary"
+                [disabled]="isLoading">
+                <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer text-center py-3">
+          <p class="mb-0">Already have an account? <a routerLink="/login" class="text-decoration-none">Sign in</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

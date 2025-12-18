@@ -1,0 +1,127 @@
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  min-height: 200px;
+  width: 100%;
+  
+  .spinner {
+    width: 3rem;
+    height: 3rem;
+    border: 0.3rem solid rgba(13, 110, 253, 0.2);
+    border-radius: 50%;
+    border-top-color: #0d6efd;
+    animation: spin 1s ease-in-out infinite;
+    -webkit-animation: spin 1s ease-in-out infinite;
+    
+    &-sm {
+      width: 1.5rem;
+      height: 1.5rem;
+      border-width: 0.2rem;
+    }
+    
+    &-lg {
+      width: 4rem;
+      height: 4rem;
+      border-width: 0.4rem;
+    }
+    
+    &-primary {
+      border-top-color: #0d6efd;
+    }
+    
+    &-secondary {
+      border-top-color: #6c757d;
+    }
+    
+    &-success {
+      border-top-color: #198754;
+    }
+    
+    &-danger {
+      border-top-color: #dc3545;
+    }
+    
+    &-warning {
+      border-top-color: #ffc107;
+    }
+    
+    &-info {
+      border-top-color: #0dcaf0;
+    }
+    
+    &-light {
+      border-top-color: #f8f9fa;
+    }
+    
+    &-dark {
+      border-top-color: #212529;
+    }
+  }
+  
+  .spinner-text {
+    margin-left: 1rem;
+    color: #6c757d;
+    font-weight: 500;
+  }
+  
+  &.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.8);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 0;
+    
+    .spinner-content {
+      text-align: center;
+      
+      .spinner {
+        margin: 0 auto 1rem;
+      }
+      
+      .spinner-text {
+        display: block;
+        margin: 1rem 0 0;
+        font-size: 1.1rem;
+      }
+    }
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@-webkit-keyframes spin {
+  to { -webkit-transform: rotate(360deg); }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .spinner-container {
+    min-height: 150px;
+    
+    .spinner {
+      width: 2.5rem;
+      height: 2.5rem;
+      
+      &-sm {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+      
+      &-lg {
+        width: 3.5rem;
+        height: 3.5rem;
+      }
+    }
+  }
+}

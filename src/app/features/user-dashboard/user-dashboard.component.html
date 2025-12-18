@@ -1,0 +1,630 @@
+<div class="user-dashboard container py-4">
+  <div class="row">
+    <!-- Sidebar Navigation -->
+    <div class="col-md-3 mb-4">
+      <div class="card">
+        <div class="card-body p-0">
+          <div class="list-group list-group-flush">
+            <a href="#" class="list-group-item list-group-item-action" 
+               [class.active]="activeTab === 'dashboard'" 
+               (click)="setActiveTab('dashboard')">
+              <i class="bi bi-speedometer2 me-2"></i> Dashboard
+            </a>
+            <a href="#" class="list-group-item list-group-item-action" 
+               [class.active]="activeTab === 'orders'" 
+               (click)="setActiveTab('orders')">
+              <i class="bi bi-box-seam me-2"></i> My Orders
+              <span class="badge bg-primary rounded-pill ms-auto">{{recentOrders.length}}</span>
+            </a>
+            <a href="#" class="list-group-item list-group-item-action" 
+               [class.active]="activeTab === 'wishlist'" 
+               (click)="setActiveTab('wishlist')">
+              <i class="bi bi-heart me-2"></i> Wishlist
+              <span class="badge bg-primary rounded-pill ms-auto">{{wishlist.length}}</span>
+            </a>
+            <a href="#" class="list-group-item list-group-item-action" 
+               [class.active]="activeTab === 'addresses'" 
+               (click)="setActiveTab('addresses')">
+              <i class="bi bi-geo-alt me-2"></i> Addresses
+            </a>
+            <a href="#" class="list-group-item list-group-item-action" 
+               [class.active]="activeTab === 'payment'" 
+               (click)="setActiveTab('payment')">
+              <i class="bi bi-credit-card me-2"></i> Payment Methods
+            </a>
+            <a href="#" class="list-group-item list-group-item-action" 
+               [class.active]="activeTab === 'profile'" 
+               (click)="setActiveTab('profile')">
+              <i class="bi bi-person me-2"></i> Profile
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-9">
+      <!-- Dashboard Tab -->
+      <div *ngIf="activeTab === 'dashboard'" class="tab-pane fade show active">
+        <div class="card">
+          <div class="card-header bg-white">
+            <h4 class="mb-0">Welcome back, {{user.firstName}}!</h4>
+          </div>
+          <div class="card-body">
+            <div class="row g-4">
+              <div class="col-md-6 col-lg-3">
+                <div class="card bg-light">
+                  <div class="card-body text-center">
+                    <i class="bi bi-box-seam display-4 text-primary"></i>
+                    <h5 class="mt-3">Orders</h5>
+                    <p class="h2 mb-0">{{recentOrders.length}}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-3">
+                <div class="card bg-light">
+                  <div class="card-body text-center">
+                    <i class="bi bi-heart display-4 text-danger"></i>
+                    <h5 class="mt-3">Wishlist</h5>
+                    <p class="h2 mb-0">{{wishlist.length}}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-3">
+                <div class="card bg-light">
+                  <div class="card-body text-center">
+                    <i class="bi bi-geo-alt display-4 text-success"></i>
+                    <h5 class="mt-3">Addresses</h5>
+                    <p class="h2 mb-0">{{addresses.length}}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-3">
+                <div class="card bg-light">
+                  <div class="card-body text-center">
+                    <i class="bi bi-credit-card display-4 text-info"></i>
+                    <h5 class="mt-3">Payment Methods</h5>
+                    <p class="h2 mb-0">{{paymentMethods.length}}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <h5 class="mb-3">Recent Orders</h5>
+              <div *ngIf="recentOrders.length > 0; else noOrders">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>Order #</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let order of recentOrders | slice:0:5">
+                        <td>#{{order.id}}</td>
+                        <td>{{getOrderDate(order) | date:'mediumDate'}}</td>
+                        <td>
+                          <span class="badge" [ngClass]="getOrderStatusClass(order.status)">
+                            {{order.status}}
+                          </span>
+                        </td>
+                        <td>${{order.total | number:'1.2-2'}}</td>
+                        <td class="text-end">
+                          <button class="btn btn-sm btn-outline-primary" (click)="viewOrder(order.id)">
+                            View
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="text-end mt-2">
+                  <a href="#" class="btn btn-link" (click)="setActiveTab('orders')">View All Orders</a>
+                </div>
+              </div>
+              <ng-template #noOrders>
+                <div class="text-center py-4">
+                  <i class="bi bi-box-seam display-4 text-muted"></i>
+                  <p class="mt-3">You haven't placed any orders yet.</p>
+                  <a routerLink="/products" class="btn btn-primary">Start Shopping</a>
+                </div>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Tab -->
+      <div *ngIf="activeTab === 'orders'" class="tab-pane fade show active">
+        <div class="card">
+          <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">My Orders</h4>
+          </div>
+          <div class="card-body">
+            <div *ngIf="recentOrders.length > 0; else noOrdersList">
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>Order #</th>
+                      <th>Date</th>
+                      <th>Status</th>
+                      <th>Items</th>
+                      <th>Total</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let order of recentOrders">
+                      <td>#{{order.id}}</td>
+                      <td>{{getOrderDate(order) | date:'mediumDate'}}</td>
+                      <td>
+                        <span class="badge" [ngClass]="getOrderStatusClass(order.status)">
+                          {{order.status}}
+                        </span>
+                      </td>
+                      <td>{{order.items}} items</td>
+                      <td>${{order.total | number:'1.2-2'}}</td>
+                      <td class="text-end">
+                        <button class="btn btn-sm btn-outline-primary" (click)="viewOrder(order.id)">
+                          View Details
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <ng-template #noOrdersList>
+              <div class="text-center py-5">
+                <i class="bi bi-box-seam display-4 text-muted"></i>
+                <p class="mt-3">You haven't placed any orders yet.</p>
+                <a routerLink="/products" class="btn btn-primary">Start Shopping</a>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wishlist Tab -->
+      <div *ngIf="activeTab === 'wishlist'" class="tab-pane fade show active">
+        <div class="card">
+          <div class="card-header bg-white">
+            <h4 class="mb-0">My Wishlist</h4>
+          </div>
+          <div class="card-body">
+            <div *ngIf="wishlist.length > 0; else emptyWishlist" class="row g-4">
+              <div *ngFor="let item of wishlist" class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                  <img [src]="item.image" class="card-img-top" [alt]="item.name">
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{item.name}}</h5>
+                    <p class="card-text text-muted">{{item.description ? (item.description.length > 100 ? item.description.substring(0, 100) + '...' : item.description) : ''}}</p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                      <span class="h5 mb-0">${{item.price | number:'1.2-2'}}</span>
+                      <div>
+                        <button class="btn btn-sm btn-outline-danger me-2" 
+                                (click)="removeFromWishlist(item.id)">
+                          <i class="bi bi-trash"></i>
+                        </button>
+                        <button class="btn btn-sm btn-primary">
+                          <i class="bi bi-cart-plus me-1"></i> Add to Cart
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <ng-template #emptyWishlist>
+              <div class="text-center py-5">
+                <i class="bi bi-heart display-4 text-muted"></i>
+                <p class="mt-3">Your wishlist is empty</p>
+                <a routerLink="/products" class="btn btn-primary">Browse Products</a>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+
+      <!-- Addresses Tab -->
+      <div *ngIf="activeTab === 'addresses'" class="tab-pane fade show active">
+        <div class="card">
+          <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">My Addresses</h4>
+            <button class="btn btn-primary btn-sm" (click)="showAddAddressModal()">
+              <i class="bi bi-plus-lg me-1"></i> Add New Address
+            </button>
+          </div>
+          <div class="card-body">
+            <div *ngIf="addresses.length > 0; else noAddresses" class="row g-4">
+              <div *ngFor="let address of addresses" class="col-md-6">
+                <div class="card h-100" [class.border-primary]="address.isDefault">
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                      <h5 class="card-title">
+                        {{address.type === 'SHIPPING' ? 'Shipping' : address.type === 'BILLING' ? 'Billing' : 'Both'}} Address
+                        <span *ngIf="address.isDefault" class="badge bg-primary ms-2">Default</span>
+                      </h5>
+                      <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" 
+                                type="button" data-bs-toggle="dropdown" 
+                                aria-expanded="false">
+                          <i class="bi bi-three-dots-vertical"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li>
+                            <a class="dropdown-item" href="#" (click)="editAddress(address)">
+                              <i class="bi bi-pencil me-2"></i>Edit
+                            </a>
+                          </li>
+                          <li *ngIf="!address.isDefault">
+                            <a class="dropdown-item" href="#" (click)="setDefaultAddress(address.id)">
+                              <i class="bi bi-check-circle me-2"></i>Set as Default
+                            </a>
+                          </li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li>
+                            <a class="dropdown-item text-danger" href="#" 
+                               (click)="deleteAddress(address.id)">
+                              <i class="bi bi-trash me-2"></i>Delete
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                    <p class="card-text mt-3">
+                      {{address.street}}<br>
+                      {{address.city}}, {{address.state}} {{address.postalCode}}<br>
+                      {{address.country}}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <ng-template #noAddresses>
+              <div class="text-center py-5">
+                <i class="bi bi-geo-alt display-4 text-muted"></i>
+                <p class="mt-3">You haven't added any addresses yet</p>
+                <button class="btn btn-primary" (click)="showAddAddressModal()">
+                  Add Your First Address
+                </button>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Methods Tab -->
+      <div *ngIf="activeTab === 'payment'" class="tab-pane fade show active">
+        <div class="card">
+          <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Payment Methods</h4>
+            <button class="btn btn-primary btn-sm" (click)="showAddPaymentMethodModal()">
+              <i class="bi bi-plus-lg me-1"></i> Add Payment Method
+            </button>
+          </div>
+          <div class="card-body">
+            <div *ngIf="paymentMethods.length > 0; else noPaymentMethods" class="row g-4">
+              <div *ngFor="let method of paymentMethods" class="col-md-6">
+                <div class="card h-100" [class.border-primary]="method.isDefault">
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                      <div>
+                        <i [class]="getCardIcon(method.cardType)" class="display-6 me-2"></i>
+                        <span class="h5">{{method.cardType}} ending in {{getLastFour(method)}}</span>
+                        <span *ngIf="method.isDefault" class="badge bg-primary ms-2">Default</span>
+                      </div>
+                      <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" 
+                                type="button" data-bs-toggle="dropdown" 
+                                aria-expanded="false">
+                          <i class="bi bi-three-dots-vertical"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li *ngIf="!method.isDefault">
+                            <a class="dropdown-item" href="#" 
+                               (click)="setDefaultPaymentMethod(method.id)">
+                              <i class="bi bi-check-circle me-2"></i>Set as Default
+                            </a>
+                          </li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li>
+                            <a class="dropdown-item text-danger" href="#" 
+                               (click)="deletePaymentMethod(method.id)">
+                              <i class="bi bi-trash me-2"></i>Remove
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="mt-3">
+                      <p class="mb-1">Expires {{getExpiryDate(method)}}</p>
+                      <p class="mb-0">{{getCardHolder(method)}}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <ng-template #noPaymentMethods>
+              <div class="text-center py-5">
+                <i class="bi bi-credit-card display-4 text-muted"></i>
+                <p class="mt-3">You haven't added any payment methods yet</p>
+                <button class="btn btn-primary" (click)="showAddPaymentMethodModal()">
+                  Add Payment Method
+                </button>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Tab -->
+      <div *ngIf="activeTab === 'profile'" class="tab-pane fade show active">
+        <div class="card">
+          <div class="card-header bg-white">
+            <h4 class="mb-0">My Profile</h4>
+          </div>
+          <div class="card-body">
+            <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" *ngIf="isEditing; else viewProfile">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="firstName" class="form-label">First Name</label>
+                  <input type="text" class="form-control" id="firstName" formControlName="firstName" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="lastName" class="form-label">Last Name</label>
+                  <input type="text" class="form-control" id="lastName" formControlName="lastName" required>
+                </div>
+                <div class="col-12">
+                  <label for="email" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="email" formControlName="email" [disabled]="true">
+                </div>
+                <div class="col-md-6">
+                  <label for="phone" class="form-label">Phone</label>
+                  <input type="tel" class="form-control" id="phone" formControlName="phone">
+                </div>
+                <div class="col-md-6">
+                  <label for="birthDate" class="form-label">Date of Birth</label>
+                  <input type="date" class="form-control" id="birthDate" formControlName="birthDate">
+                </div>
+                <div class="col-12 mt-4">
+                  <button type="submit" class="btn btn-primary me-2" [disabled]="!profileForm.valid">
+                    Save Changes
+                  </button>
+                  <button type="button" class="btn btn-outline-secondary" (click)="cancelEdit()">
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <ng-template #viewProfile>
+              <div class="row">
+                <div class="col-md-4 text-center mb-4 mb-md-0">
+                  <div class="position-relative d-inline-block">
+                    <div class="avatar avatar-xxl bg-light rounded-circle">
+                      <span class="display-4">{{user.firstName?.charAt(0) || 'U'}}</span>
+                    </div>
+                    <button class="btn btn-sm btn-light rounded-circle position-absolute bottom-0 end-0">
+                      <i class="bi bi-camera"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="col-md-8">
+                  <div class="mb-4">
+                    <h5 class="mb-1">{{user.firstName}} {{user.lastName}}</h5>
+                    <p class="text-muted mb-2">{{user.email}}</p>
+                    <p class="mb-1">
+                      <i class="bi bi-telephone me-2"></i>
+                      {{user.phone || 'Not provided'}}
+                    </p>
+                    <p class="mb-0">
+                      <i class="bi bi-calendar3 me-2"></i>
+                      {{getUserBirthDate() ? (getUserBirthDate()! | date:'longDate') : 'Birthday not set'}}
+                    </p>
+                  </div>
+                  <button class="btn btn-outline-primary" (click)="editProfile()">
+                    <i class="bi bi-pencil me-1"></i> Edit Profile
+                  </button>
+                </div>
+              </div>
+
+              <hr class="my-4">
+
+              <div class="row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                  <h6>Account Security</h6>
+                  <p class="text-muted small mb-2">Update your password and secure your account</p>
+                  <button class="btn btn-outline-secondary btn-sm">
+                    Change Password
+                  </button>
+                </div>
+                <div class="col-md-6">
+                  <h6>Account Actions</h6>
+                  <p class="text-muted small mb-2">Deactivate or delete your account</p>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-danger btn-sm">
+                      Deactivate Account
+                    </button>
+                    <button class="btn btn-link btn-sm text-danger">
+                      Delete Account
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit Address Modal -->
+<div class="modal fade" id="addressModal" tabindex="-1" aria-labelledby="addressModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addressModalLabel">{{editingAddress ? 'Edit' : 'Add New'}} Address</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form [formGroup]="addressForm" (ngSubmit)="saveAddress()">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Address Type</label>
+            <div class="d-flex gap-3">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" id="homeAddress" value="home" 
+                       formControlName="type" checked>
+                <label class="form-check-label" for="homeAddress">
+                  <i class="bi bi-house-door me-1"></i> Home
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" id="workAddress" value="work" 
+                       formControlName="type">
+                <label class="form-check-label" for="workAddress">
+                  <i class="bi bi-briefcase me-1"></i> Work
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="street" class="form-label">Street Address</label>
+            <input type="text" class="form-control" id="street" formControlName="street" required>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="city" class="form-label">City</label>
+              <input type="text" class="form-control" id="city" formControlName="city" required>
+            </div>
+            <div class="col-md-6">
+              <label for="state" class="form-label">State/Province</label>
+              <input type="text" class="form-control" id="state" formControlName="state" required>
+            </div>
+            <div class="col-md-6">
+              <label for="postalCode" class="form-label">Postal Code</label>
+              <input type="text" class="form-control" id="postalCode" formControlName="postalCode" required>
+            </div>
+            <div class="col-md-6">
+              <label for="country" class="form-label">Country</label>
+              <select class="form-select" id="country" formControlName="country">
+                <option value="United States">United States</option>
+                <option value="Canada">Canada</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Australia">Australia</option>
+                <option value="Germany">Germany</option>
+                <option value="France">France</option>
+                <option value="Spain">Spain</option>
+                <option value="Italy">Italy</option>
+                <option value="Japan">Japan</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-check mt-3">
+            <input class="form-check-input" type="checkbox" id="defaultAddress" 
+                   formControlName="isDefault">
+            <label class="form-check-label" for="defaultAddress">
+              Set as default shipping address
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" [disabled]="!addressForm.valid">
+            {{editingAddress ? 'Update' : 'Save'}} Address
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Add Payment Method Modal -->
+<div class="modal fade" id="paymentMethodModal" tabindex="-1" aria-labelledby="paymentMethodModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="paymentMethodModalLabel">Add Payment Method</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form [formGroup]="paymentMethodForm" (ngSubmit)="savePaymentMethod()">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Card Type</label>
+            <div class="d-flex gap-3">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" id="creditCard" value="credit_card" 
+                       formControlName="type" checked>
+                <label class="form-check-label" for="creditCard">
+                  <i class="bi bi-credit-card me-1"></i> Credit Card
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" id="debitCard" value="debit_card" 
+                       formControlName="type">
+                <label class="form-check-label" for="debitCard">
+                  <i class="bi bi-credit-card-2-back me-1"></i> Debit Card
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="cardNumber" class="form-label">Card Number</label>
+            <div class="input-group">
+              <input type="text" class="form-control" id="cardNumber" 
+                     formControlName="cardNumber" placeholder="1234 5678 9012 3456" 
+                     (input)="onCardNumberChange($event)" required>
+              <span class="input-group-text">
+                <i [class]="detectedCardType ? 'bi ' + getCardIcon(detectedCardType) : 'bi-credit-card'"></i>
+              </span>
+            </div>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="cardHolder" class="form-label">Cardholder Name</label>
+              <input type="text" class="form-control" id="cardHolder" 
+                     formControlName="cardHolder" placeholder="John Doe" required>
+            </div>
+            <div class="col-md-3">
+              <label for="expiryDate" class="form-label">Expiry Date</label>
+              <input type="text" class="form-control" id="expiryDate" 
+                     formControlName="expiryDate" placeholder="MM/YY" 
+                     (input)="formatExpiryDate($event)" required>
+            </div>
+            <div class="col-md-3">
+              <label for="cvv" class="form-label">CVV</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="cvv" 
+                       formControlName="cvv" placeholder="123" maxlength="4" required>
+                <span class="input-group-text" (mousedown)="toggleCVV($event)" 
+                      (mouseup)="toggleCVV($event)" (mouseleave)="hideCVV()">
+                  <i class="bi bi-eye"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="form-check mt-3">
+            <input class="form-check-input" type="checkbox" id="defaultPayment" 
+                   formControlName="isDefault">
+            <label class="form-check-label" for="defaultPayment">
+              Set as default payment method
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" [disabled]="!paymentMethodForm.valid">
+            Add Payment Method
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

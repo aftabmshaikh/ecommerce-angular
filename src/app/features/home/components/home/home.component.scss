@@ -1,0 +1,225 @@
+// Home Component Styles
+:host {
+  display: block;
+}
+
+// Hero Section
+.hero-section {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 4rem 0;
+  
+  h1 {
+    color: #2c3e50;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  
+  p {
+    color: #4a5568;
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  
+  .btn {
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    
+    &-primary {
+      background-color: #4f46e5;
+      border-color: #4f46e5;
+      
+      &:hover, &:focus {
+        background-color: #4338ca;
+        border-color: #4338ca;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+      }
+    }
+    
+    &-outline-primary {
+      color: #4f46e5;
+      border-color: #4f46e5;
+      
+      &:hover, &:focus {
+        background-color: rgba(79, 70, 229, 0.1);
+        color: #4338ca;
+        border-color: #4338ca;
+        transform: translateY(-2px);
+      }
+    }
+  }
+  
+  img {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-5px);
+    }
+  }
+}
+
+// Section Title
+.section-title {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 1.5rem;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background-color: #4f46e5;
+    border-radius: 3px;
+  }
+}
+
+// Category Cards
+.category-card {
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  overflow: hidden;
+  
+  .card-body {
+    transition: all 0.3s ease;
+  }
+  
+  .icon-wrapper {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(79, 70, 229, 0.1);
+    color: #4f46e5;
+    font-size: 2rem;
+  }
+  
+  h3 {
+    color: #2d3748;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  
+  p {
+    color: #718096;
+    font-size: 0.9375rem;
+    margin-bottom: 0;
+  }
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+    
+    .card-body {
+      background-color: #f8f9fa;
+    }
+    
+    .icon-wrapper {
+      background-color: #4f46e5;
+      color: white;
+      transform: scale(1.1);
+    }
+  }
+}
+
+// Call to Action
+.bg-primary {
+  background-color: #4f46e5 !important;
+  
+  .btn-light {
+    background-color: white;
+    color: #4f46e5;
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background-color: #f8f9fa;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+    }
+  }
+}
+
+// Features Section
+.icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: rgba(79, 70, 229, 0.1);
+  color: #4f46e5;
+  margin-bottom: 1.5rem;
+  
+  i {
+    font-size: 1.75rem;
+  }
+}
+
+// Responsive Adjustments
+@media (max-width: 991.98px) {
+  .hero-section {
+    text-align: center;
+    padding: 3rem 0;
+    
+    .btn {
+      margin-bottom: 1rem;
+    }
+    
+    img {
+      margin-top: 2rem;
+      max-width: 80%;
+    }
+  }
+  
+  .section-title {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-section {
+    h1 {
+      font-size: 2.25rem;
+    }
+    
+    p {
+      font-size: 1.125rem;
+    }
+  }
+  
+  .category-card {
+    margin-bottom: 1.5rem;
+  }
+}
+
+// Animation for product cards
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+app-product-card {
+  display: block;
+  animation: fadeIn 0.5s ease-out forwards;
+  opacity: 0;
+  
+  &:nth-child(1) { animation-delay: 0.1s; }
+  &:nth-child(2) { animation-delay: 0.2s; }
+  &:nth-child(3) { animation-delay: 0.3s; }
+  &:nth-child(4) { animation-delay: 0.4s; }
+}

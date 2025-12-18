@@ -1,0 +1,111 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" [routerLink]="['/']">E-Commerce</a>
+    
+    <button class="navbar-toggler" type="button" (click)="isCollapsed = !isCollapsed">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" [ngbCollapse]="isCollapsed">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/']" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+            <i class="fas fa-home me-1"></i> Home
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/products']" routerLinkActive="active">
+            <i class="fas fa-box-open me-1"></i> Products
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/about']" routerLinkActive="active">
+            <i class="fas fa-info-circle me-1"></i> About
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/contact']" routerLinkActive="active">
+            <i class="fas fa-envelope me-1"></i> Contact
+          </a>
+        </li>
+      </ul>
+      
+      <div class="d-flex align-items-center">
+        <div class="input-group me-3">
+          <input type="text" class="form-control" placeholder="Search products..." #searchInput
+                 (keyup.enter)="searchProducts(searchInput.value)">
+          <button class="btn btn-outline-light" type="button" 
+                  (click)="searchProducts(searchInput.value)">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+        
+        <div class="dropdown me-3" *ngIf="isLoggedIn; else loginButtons">
+          <button class="btn btn-outline-light dropdown-toggle" type="button" 
+                  id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-user me-1"></i> {{ user?.name || 'Account' }}
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" [routerLink]="['/account/profile']"><i class="fas fa-user me-2"></i>Profile</a></li>
+            <li><a class="dropdown-item" [routerLink]="['/account/orders']"><i class="fas fa-shopping-bag me-2"></i>Orders</a></li>
+            <li><a class="dropdown-item" [routerLink]="['/account/addresses']"><i class="fas fa-address-book me-2"></i>Addresses</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" (click)="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+          </ul>
+        </div>
+        
+        <ng-template #loginButtons>
+          <div class="btn-group me-3">
+            <a class="btn btn-outline-light" [routerLink]="['/auth/login']">
+              <i class="fas fa-sign-in-alt me-1"></i> Login
+            </a>
+            <a class="btn btn-light" [routerLink]="['/auth/register']">
+              <i class="fas fa-user-plus me-1"></i> Register
+            </a>
+          </div>
+        </ng-template>
+        
+        <button class="btn btn-outline-light position-relative" (click)="openCartModal(cartModal)">
+          <i class="fas fa-shopping-cart"></i>
+          <span *ngIf="cartItemCount > 0" 
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            {{ cartItemCount }}
+            <span class="visually-hidden">items in cart</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Cart Modal -->
+<ng-template #cartModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Your Shopping Cart</h5>
+    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    <div *ngIf="cartItemCount > 0; else emptyCart">
+      <!-- Cart items would be listed here -->
+      <div class="text-center py-4">
+        <p>Your cart has {{ cartItemCount }} item(s)</p>
+        <a [routerLink]="['/cart']" class="btn btn-primary" (click)="modal.close()">
+          View Cart & Checkout
+        </a>
+      </div>
+    </div>
+    <ng-template #emptyCart>
+      <div class="text-center py-4">
+        <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+        <p>Your cart is empty</p>
+        <a [routerLink]="['/products']" class="btn btn-primary" (click)="modal.close()">
+          Continue Shopping
+        </a>
+      </div>
+    </ng-template>
+  </div>
+  <div class="modal-footer" *ngIf="cartItemCount > 0">
+    <button type="button" class="btn btn-secondary" (click)="modal.close()">Continue Shopping</button>
+    <a [routerLink]="['/checkout']" class="btn btn-primary" (click)="modal.close()">Proceed to Checkout</a>
+  </div>
+</ng-template>

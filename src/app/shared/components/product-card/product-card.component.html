@@ -1,0 +1,52 @@
+<div class="product-card" (click)="viewProduct()">
+  <div class="card h-100">
+    <div class="position-relative">
+      <img [src]="product.imageUrl || 'assets/images/placeholder.png'" class="card-img-top" [alt]="product.name">
+      <div class="product-badges">
+        <span *ngIf="product.discount && product.discount > 0" class="badge bg-danger">-{{ product.discount }}%</span>
+        <span *ngIf="product.isNew" class="badge bg-success">New</span>
+        <span *ngIf="product.stock <= 0" class="badge bg-secondary">Out of Stock</span>
+      </div>
+      <div class="product-actions" *ngIf="showActions">
+        <button class="btn btn-sm btn-light rounded-circle" (click)="$event.stopPropagation(); toggleWishlist($event)" 
+                [class.text-danger]="isWishlisted" title="Add to wishlist">
+          <i [class.fas]="isWishlisted" [class.far]="!isWishlisted" class="fa-heart"></i>
+        </button>
+        <button class="btn btn-sm btn-light rounded-circle" (click)="$event.stopPropagation(); addToCart($event)" 
+                [disabled]="product.stock <= 0" title="Add to cart">
+          <i class="fas fa-shopping-cart"></i>
+        </button>
+      </div>
+    </div>
+    <div class="card-body">
+      <h5 class="card-title mb-1">{{ product.name }}</h5>
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div class="product-price">
+          <span class="text-primary fw-bold">
+            {{ (product.discount ? (product.price * (1 - (product.discount / 100))) : product.price) | currency:'USD':'symbol':'1.2-2' }}
+          </span>
+          <span *ngIf="product.discount && product.discount > 0" class="text-muted text-decoration-line-through ms-2">
+            {{ product.price | currency:'USD':'symbol':'1.2-2' }}
+          </span>
+        </div>
+        <div class="product-rating" *ngIf="product.rating && product.rating > 0">
+          <i *ngFor="let star of [1,2,3,4,5]" 
+             [class.fas]="star <= getRoundedRating()" 
+             [class.far]="star > getRoundedRating()" 
+             class="fa-star text-warning">
+          </i>
+          <small class="text-muted ms-1" *ngIf="product.reviewCount !== undefined">({{ product.reviewCount }})</small>
+        </div>
+      </div>
+      <p class="card-text text-muted small">{{ product.description || 'No description available' }}</p>
+    </div>
+    <div class="card-footer bg-transparent border-top-0">
+      <button class="btn btn-outline-primary w-100" 
+              (click)="$event.stopPropagation(); addToCart($event)" 
+              [disabled]="product.stock <= 0">
+        <i class="fas fa-shopping-cart me-2"></i>
+        {{ product.stock > 0 ? 'Add to Cart' : 'Out of Stock' }}
+      </button>
+    </div>
+  </div>
+</div>
